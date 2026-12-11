@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armería El Monte - Contacto</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-contenedor">
+            <img src="img/Gemini_Generated_Image_mpydlbmpydlbmpyd.jpg" alt="Logo Armería El Monte">
+            <h1>Armería El Monte</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Catálogo (20 Productos)</a></li>
+                <li><a href="detalle-rifle.html">Destacado 1: Rifle</a></li>
+                <li><a href="detalle-visor.html">Destacado 2: Visor</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Contacta con nuestros expertos</h2>
+            <p style="margin-bottom: 20px;">Rellena el siguiente formulario si necesitas asesoramiento sobre armas,
+                visores o licencias. <strong>El borde del formulario cambiará a verde cuando todos los campos sean
+                    válidos.</strong></p>
+
+            <!-- FORMULARIO CON 5 TIPOS DE INPUTS Y EXPRESIONES REGULARES (pattern) -->
+            <form action="#" method="get">
+
+                <!-- Input 1: Texto con regex (solo letras y espacios, mínimo 3 caracteres) -->
+                <div class="campo-form">
+                    <label for="nombre">Nombre completo *</label>
+                    <input type="text" id="nombre" name="nombre" required pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ ]{3,40}"
+                        placeholder="Ej: Carlos Mendoza">
+                    <span class="ayuda-regex">Solo letras y espacios (entre 3 y 40 caracteres).</span>
+                </div>
+
+                <!-- Input 2: Email con validación regex estándar -->
+                <div class="campo-form">
+                    <label for="email">Correo electrónico *</label>
+                    <input type="email" id="email" name="email" required
+                        pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" placeholder="usuario@dominio.com">
+                    <span class="ayuda-regex">Formato válido: ejemplo@correo.es</span>
+                </div>
+
+                <!-- Input 3: Teléfono con regex (9 dígitos empezando por 6, 7, 8 o 9) -->
+                <div class="campo-form">
+                    <label for="telefono">Teléfono de contacto *</label>
+                    <input type="tel" id="telefono" name="telefono" required pattern="[6789][0-9]{8}"
+                        placeholder="612345678">
+                    <span class="ayuda-regex">9 dígitos empezando por 6, 7, 8 o 9 (sin espacios).</span>
+                </div>
+
+                <!-- Input 4: Número (Licencia o edad)-->
+                <div class="campo-form">
+                    <label for="edad">Edad del solicitante *</label>
+                    <input type="number" id="edad" name="edad" min="18" max="99" required placeholder="18">
+                    <span class="ayuda-regex">Debes ser mayor de 18 años.</span>
+                </div>
+
+                <!-- Input 5: Select (Desplegable) -->
+                <div class="campo-form">
+                    <label for="motivo">Motivo de la consulta *</label>
+                    <select id="motivo" name="motivo" required>
+                        <option value="">-- Selecciona una opción --</option>
+                        <option value="armas">Asesoramiento sobre Rifles / Escopetas</option>
+                        <option value="optica">Calibración y Visores</option>
+                        <option value="ropa">Tallas de Ropa y Calzado</option>
+                        <option value="otro">Otra consulta</option>
+                    </select>
+                </div>
+
+                <!-- Input 6: Textarea -->
+                <div class="campo-form">
+                    <label for="mensaje">Escribe tu consulta *</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" required minlength="10"
+                        placeholder="Escribe aquí tus dudas..."></textarea>
+                </div>
+
+                <!-- Botón Submit -->
+                <button type="submit" class="boton">Enviar consulta</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Armería El Monte - Proyecto de Carlos Cano.</p>
+    </footer>
+
+</body>
+
+</html>
