@@ -1,84 +1,92 @@
+/* Reinicio global: unifica el cálculo de tamaños y quita márgenes/rellenos por defecto */
 * {
-    box-sizing: border-box;
+    box-sizing: border-box; /* Incluye padding y borde dentro del ancho/alto total */
     margin: 0;
     padding: 0;
 }
 
+/* Estilos generales de la página y fondo a pantalla completa */
 body {
     font-family: Arial, sans-serif;
-    /* Cambia 'fondo-caza.jpg' por el nombre exacto de tu archivo de imagen */
-    background-image: url('../img/johannes-plenio-RwHv7LgeC7s-unsplash.webp');
-    background-size: cover;
-    /* Hace que la imagen cubra toda la pantalla */
-    background-position: center;
-    /* La centra */
-    background-attachment: fixed;
-    /* Fija el fondo para que no se mueva al hacer scroll */
-    color: #2b2b2b;
-    line-height: 1.6;
+    background-image: url('../img/johannes-plenio-RwHv7LgeC7s-unsplash.webp'); /* Ruta relativa a la imagen de fondo */
+    background-size: cover; /* Cubre todo el viewport sin deformar */
+    background-position: center; /* Centra la imagen de fondo */
+    background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
+    color: #2b2b2b; /* Color principal del texto */
+    line-height: 1.6; /* Altura de línea para mejorar la lectura */
 }
 
+/* Cabecera superior con logotipo y navegación */
 header {
-    background-color: #435f35;
+    background-color: #435f35; /* Verde bosque */
     color: rgb(255, 255, 255);
     padding: 15px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
+    display: flex; /* Distribuye elementos en fila */
+    justify-content: space-between; /* Logo a la izquierda, menú a la derecha */
+    align-items: center; /* Centra verticalmente */
+    flex-wrap: wrap; /* Permite que baje de línea en pantallas estrechas */
 }
 
+/* Contenedor del logo y título/marca */
 .logo-contenedor {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 15px; /* Separación entre elementos */
 }
 
+/* Imagen circular del logo */
 .logo-contenedor img {
     width: 60px;
     height: 60px;
-    border-radius: 50%;
-    object-fit: cover;
-    background-color: #8c5a2b;
+    border-radius: 50%; /* Forma circular */
+    object-fit: cover; /* Recorta sin distorsionar */
+    background-color: #8c5a2b; /* Marrón de respaldo si tarda en cargar */
 }
 
+/* Lista de enlaces de navegación */
 nav ul {
-    list-style: none;
+    list-style: none; /* Quita las viñetas */
     display: flex;
     gap: 15px;
 }
 
+/* Enlaces del menú */
 nav a {
     color: rgb(255, 255, 255);
-    text-decoration: none;
+    text-decoration: none; /* Quita el subrayado */
     font-weight: bold;
     padding: 8px 14px;
     border-radius: 5px;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease; /* Transición suave al pasar el ratón */
 }
 
+/* Estado al pasar el ratón por encima del enlace */
 nav a:hover {
     background-color: #4a6b3f;
 }
 
+/* Estado mientras se pulsa el enlace */
 nav a:active {
     background-color: #8c5a2b;
 }
 
+/* Contenedor principal centrado */
 main {
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 0 20px;
+    max-width: 1100px; /* Ancho máximo en pantallas grandes */
+    margin: 30px auto; /* Centra horizontalmente y deja margen arriba/abajo */
+    padding: 0 20px; /* Margen interior lateral en móviles */
 }
 
+/* Bloques de sección semitransparentes sobre el fondo */
 section {
-    background-color: rgba(248, 241, 241, 0.571);
+    background-color: rgba(248, 241, 241, 0.571); /* Fondo claro con transparencia */
     padding: 25px;
     margin-bottom: 25px;
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(243, 237, 237, 0.1);
 }
 
+/* Títulos de sección */
 h2 {
     color: #00562a;
     margin-bottom: 15px;
@@ -87,7 +95,7 @@ h2 {
 /* Tarjetas de productos */
 .contenedor-tarjetas {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* Ajusta varias tarjetas por fila según el ancho */
     gap: 20px;
     justify-content: center;
 }
@@ -102,10 +110,12 @@ h2 {
     transition: transform 0.3s ease;
 }
 
+/* Pequeño zoom al pasar el ratón sobre la tarjeta */
 .tarjeta:hover {
     transform: scale(1.03);
 }
 
+/* Imágenes dentro de las tarjetas */
 .tarjeta img {
     width: 100%;
     height: 140px;
@@ -114,15 +124,16 @@ h2 {
     margin-bottom: 10px;
 }
 
+/* Resaltado especial para tarjetas destacadas */
 .destacado {
-    border: 2px solid #d49b00;
-    background-color: #fffdf5;
+    border: 2px solid #d49b00; /* Borde dorado */
+    background-color: #fffdf5; /* Fondo crema muy suave */
 }
 
 /* Tablas */
 table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: collapse; /* Une los bordes de celdas adyacentes */
     margin-top: 15px;
 }
 
@@ -138,11 +149,12 @@ td {
     text-align: left;
 }
 
+/* Filas pares alternas para facilitar la lectura (efecto cebra) */
 tbody tr:nth-child(even) {
     background-color: #f4f1ea;
 }
 
-/* Formulario y validación por colores */
+/* Formulario y validación visual según estado HTML5 */
 form {
     max-width: 500px;
     margin: 0 auto;
@@ -151,16 +163,19 @@ form {
     border-radius: 8px;
 }
 
+/* Cuando todos los campos requeridos/válidos del formulario cumplen las reglas */
 form:valid {
-    border-color: #2e7d32;
+    border-color: #2e7d32; /* Verde */
     background-color: #f1f8f1;
 }
 
+/* Cuando hay algún campo inválido en el formulario */
 form:invalid {
-    border-color: #c62828;
+    border-color: #c62828; /* Rojo */
     background-color: #fff8f8;
 }
 
+/* Campos de entrada del formulario */
 input,
 select,
 textarea {
@@ -172,6 +187,7 @@ textarea {
     border-radius: 4px;
 }
 
+/* Borde verde/rojo según validez de cada input */
 input:valid {
     border-color: #2e7d32;
 }
@@ -180,6 +196,7 @@ input:invalid {
     border-color: #c62828;
 }
 
+/* Botón principal de acción */
 .boton {
     display: inline-block;
     background-color: #8c5a2b;
@@ -198,6 +215,7 @@ input:invalid {
     transform: scale(1.05);
 }
 
+/* Pie de página */
 footer {
     background-color: #1f2b1b;
     color: #cccccc;
@@ -207,17 +225,21 @@ footer {
 }
 
 /* ===== Clases que usaban los HTML pero no estaban definidas ===== */
+
+/* Distribuye el contenido arriba y el botón abajo para alinear tarjetas de distinta altura */
 .tarjeta {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
+/* Separa y centra el botón dentro de la tarjeta */
 .tarjeta .boton {
     margin-top: 12px;
     text-align: center;
 }
 
+/* Insignia superior de producto destacado */
 .etiqueta-destacado {
     display: inline-block;
     background-color: #d49b00;
@@ -229,6 +251,7 @@ footer {
     margin-bottom: 8px;
 }
 
+/* Etiqueta de categoría en mayúsculas */
 .categoria {
     display: block;
     font-size: 0.8rem;
@@ -237,15 +260,18 @@ footer {
     font-weight: bold;
 }
 
+/* Estrellas o puntuación */
 .valoracion {
     color: #d49b00;
     font-weight: bold;
 }
 
+/* Agrupación de campo en formulario */
 .campo-form {
     margin-bottom: 5px;
 }
 
+/* Texto de ayuda para patrones de expresión regular (regex) */
 .ayuda-regex {
     display: block;
     font-size: 0.8rem;
@@ -254,6 +280,7 @@ footer {
     margin-bottom: 15px;
 }
 
+/* Botón para volver arriba en la página */
 .btn-subir {
     display: inline-block;
     margin-top: 20px;
@@ -266,6 +293,10 @@ footer {
     transition: transform 0.3s ease;
 }
 
+/* Ligero desplazamiento hacia arriba al pasar el ratón */
 .btn-subir:hover {
     transform: translateY(-5px);
 }
+```[cite: 3]
+
+Cuando guardes el archivo, súbelo a tu repositorio con `git add .`, `git commit -m "Comentar estilos.css"` y `git push`.
