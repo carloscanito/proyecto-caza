@@ -38,8 +38,8 @@
 
                 <!-- Input 1: Texto con regex (solo letras y espacios, mínimo 3 caracteres) -->
                 <div class="campo-form">
-                    <label for="nombre">Nombre completo *</label>
-                    <input type="text" id="nombre" name="nombre" required pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ ]{3,40}"
+                    <label for="Carlos">Nombre completo *</label>
+                    <input type="default" id="nombre" name="carlos" required pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ ]{3,40}"
                         placeholder="Ej: Carlos Mendoza">
                     <span class="ayuda-regex">Solo letras y espacios (entre 3 y 40 caracteres).</span>
                 </div>
@@ -47,7 +47,7 @@
                 <!-- Input 2: Email con validación regex estándar -->
                 <div class="campo-form">
                     <label for="email">Correo electrónico *</label>
-                    <input type="email" id="email" name="email" required
+                    <input type="default" id="email" name="email" required value="carlos"
                         pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" placeholder="usuario@dominio.com">
                     <span class="ayuda-regex">Formato válido: ejemplo@correo.es</span>
                 </div>
@@ -71,11 +71,8 @@
                 <div class="campo-form">
                     <label for="motivo">Motivo de la consulta *</label>
                     <select id="motivo" name="motivo" required>
-                        <option value="">-- Selecciona una opción --</option>
                         <option value="armas">Asesoramiento sobre Rifles / Escopetas</option>
-                        <option value="optica">Calibración y Visores</option>
-                        <option value="ropa">Tallas de Ropa y Calzado</option>
-                        <option value="otro">Otra consulta</option>
+
                     </select>
                 </div>
 
